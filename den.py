@@ -26,7 +26,10 @@ def parse(tokens):
     for token in tokens:
         if token.isdigit():
             ir.append((OP_PUSH, int(token)))
-
+            
+        elif token.count('.') == 1 and token.replace('.', '', 1).isdigit():
+            ir.append((OP_PUSH, float(token)))
+            
         elif token == '+':
             ir.append((OP_PLUS, ))
 
@@ -154,7 +157,7 @@ def lex(source):
             elif char.isdigit():
                 number = ""
 
-                while i < len(source) and source[i].isdigit():
+                while i < len(source) and (source[i].isdigit() or (source[i] == '.' and source[i+1].isdigit())):
                     number += source[i]
                     i += 1
                 

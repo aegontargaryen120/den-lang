@@ -14,16 +14,16 @@ Hello, world!
 ## Quick Start
 
 ``` console
-$ ./den.py test.den
+$ ./den.py examples/print_string.den
 Hello, world!
 ```
 
 ## Instructions
 
-Typing in a string or an integer will push it onto an implicit "stack":
+Typing in a string or a number (integer or floating-point) will push it onto an implicit "stack":
 
 ``` console
-34
+34.2
 ```
 
 The `.` command prints the top of the stack:
@@ -46,8 +46,8 @@ The `pop` command pops the top of the stack:
 ``` console
 "Hello, world!"
 pop
-.                    ; Error
+.                    // Error
 ```
 
 > [!NOTE]
-> The `;` comment is educational, i.e. comments are not supported in the actual language.
+> The `//` comment is educational, i.e. comments are not supported in the actual language.
